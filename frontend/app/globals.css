@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tp-accent-from: #5b5fef;
+  --tp-accent-to: #8b5cf6;
+  --tp-surface: rgba(255, 255, 255, 0.78);
+  --tp-surface-border: rgba(255, 255, 255, 0.55);
+  --tp-ink: #1c1b29;
+  --tp-ink-soft: #5b5876;
+  --tp-danger: #e24c4c;
+  --tp-shadow: 0 20px 60px -12px rgba(28, 27, 41, 0.28), 0 4px 16px -4px rgba(28, 27, 41, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tp-surface: rgba(24, 22, 36, 0.78);
+    --tp-surface-border: rgba(255, 255, 255, 0.1);
+    --tp-ink: #f2f0fb;
+    --tp-ink-soft: #a9a5c4;
+    --tp-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.55), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+  }
+}
+
+html,
+body {
+  background: linear-gradient(180deg, #eef2ff 0%, #f7f6fb 45%, #f5f3ff 100%);
+  color: var(--tp-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: linear-gradient(180deg, #121018 0%, #16141f 45%, #14121c 100%);
+  }
+}
+
+::selection {
+  background: rgba(91, 95, 239, 0.25);
+}
+
+/* ==========================================================================
+   Translator popup — hand-authored so the glass/gradient/motion details can
+   be tuned precisely. Everything else in the app uses Tailwind utilities.
+   ========================================================================== */
+
+.tp-panel {
+  position: fixed;
+  z-index: 2147483000;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  border-radius: 18px;
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-surface-border);
+  box-shadow: var(--tp-shadow);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  color: var(--tp-ink);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  opacity: 0;
+  transform: scale(0.96) translateY(4px);
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.tp-panel-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.tp-panel-closing {
+  opacity: 0;
+  transform: scale(0.96) translateY(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-panel {
+    transition: opacity 80ms linear;
+    transform: none !important;
+  }
+}
+
+.tp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--tp-surface-border);
+}
+
+.tp-badge {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--tp-ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tp-badge-arrow {
+  background: linear-gradient(90deg, var(--tp-accent-from), var(--tp-accent-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.tp-close-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--tp-ink-soft);
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.tp-close-icon:hover {
+  background: rgba(91, 95, 239, 0.1);
+  color: var(--tp-ink);
+}
+
+.tp-body {
+  padding: 16px;
+}
+
+/* Loading state */
+.tp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 0;
+}
+
+.tp-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(91, 95, 239, 0.18);
+  border-top-color: var(--tp-accent-from);
+  animation: tp-spin 700ms linear infinite;
+}
+
+@keyframes tp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tp-loading-text {
+  font-size: 13px;
+  color: var(--tp-ink-soft);
+}
+
+/* Error state */
+.tp-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 6px;
+  text-align: center;
+  color: var(--tp-danger);
+}
+
+.tp-error-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tp-ink);
+}
+
+.tp-retry-btn {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--tp-accent-from), var(--tp-accent-to));
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.tp-retry-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Translation flow (signature element) */
+.tp-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tp-original {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tp-ink-soft);
+  max-height: 4.5em;
+  overflow-y: auto;
+}
+
+.tp-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tp-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(91, 95, 239, 0.35), transparent);
+}
+
+.tp-divider-arrow {
+  flex-shrink: 0;
+  animation: tp-float 2200ms ease-in-out infinite;
+}
+
+@keyframes tp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-divider-arrow {
+    animation: none;
+  }
+}
+
+.tp-translated {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 550;
+  color: var(--tp-ink);
+  max-height: 8em;
+  overflow-y: auto;
+}
+
+/* Bottom actions */
+.tp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 16px 16px;
+  border-top: 1px solid var(--tp-surface-border);
+}
+
+.tp-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tp-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tp-ink-soft);
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: background 120ms ease, color 120ms ease;
+  white-space: nowrap;
+}
+
+.tp-action-btn:hover {
+  background: rgba(91, 95, 239, 0.1);
+  color: var(--tp-ink);
+}
+
+.tp-action-close {
+  margin-left: auto;
+  padding: 6px 8px;
+}
+
+.tp-select {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tp-ink);
+  background: rgba(120, 120, 160, 0.08);
+  border: 1px solid var(--tp-surface-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B5876' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+.tp-select:focus-visible,
+.tp-action-btn:focus-visible,
+.tp-close-icon:focus-visible,
+.tp-retry-btn:focus-visible {
+  outline: 2px solid var(--tp-accent-from);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Demo page article typography
+   ========================================================================== */
+
+.prose-demo {
+  max-width: 640px;
+}
+
+.prose-demo .lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--tp-ink-soft);
+  margin-bottom: 28px;
+}
+
+.prose-demo h2 {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--tp-ink);
+  margin-top: 32px;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.prose-demo p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--tp-ink);
+  margin-bottom: 16px;
+}
+
+.prose-demo ul {
+  margin: 16px 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prose-demo li {
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(91, 95, 239, 0.06);
+  border: 1px solid rgba(91, 95, 239, 0.12);
+}
+
+.prose-demo blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 3px solid;
+  border-image: linear-gradient(180deg, var(--tp-accent-from), var(--tp-accent-to)) 1;
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--tp-ink-soft);
+}
+
+.prose-demo blockquote span {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 13px;
+  opacity: 0.8;
+}
